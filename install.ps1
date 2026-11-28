@@ -37,3 +37,6 @@ if ($psm1) {
   (Get-Content $psm1.FullName) -replace "(Directories\[''\]\s*=\s*)\`$colorReset", '$1"$([char]27)[38;2;212;167;58m"' | Set-Content $psm1.FullName
 }
 Write-Host 'Done. Restart Herdr / open a new terminal.'
+
+# Enable the secret-blocking pre-commit hook in this clone
+git -C $PSScriptRoot config core.hooksPath .githooks

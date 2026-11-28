@@ -1,0 +1,10 @@
+#!/bin/sh
+# Block commits whose added lines look like secrets. Bypass (if false positive): git commit --no-verify
+pat='sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(api[_-]?key|secret|token|password|passwd)[A-Za-z_]*["'"'"' ]*[:=]["'"'"' ]*[A-Za-z0-9/+_.-]{12,}'
+hits=$(git diff --cached -U0 --no-color | grep -E '^\+[^+]' | grep -iE "$pat")
+if [ -n "$hits" ]; then
+  echo "pre-commit: possible secret in staged changes:" >&2
+  echo "$hits" | cut -c1-120 >&2
+  echo "Move it to ~/.profile.local.ps1, or use --no-verify if this is a false positive." >&2
+  exit 1
+fi
