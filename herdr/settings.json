@@ -1,0 +1,12 @@
+{
+  "zoom": 1.6,
+  "sounds": {
+    "enabled": true
+  },
+  "font_ligatures": true,
+  "minimum_contrast": 1,
+  "appearance": "dark",
+  "theme": "posh",
+  "font": "IoskeleyMono Nerd Font",
+  "font_size": 17
+}
