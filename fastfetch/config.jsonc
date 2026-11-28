@@ -1,0 +1,139 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "none"
+  },
+  "display": {
+    "separator": "  ",
+    "key": {
+      "width": 13
+    },
+    "size": {
+      "binaryPrefix": "jedec",
+      "ndigits": 1
+    },
+    "bar": {
+      "width": 12,
+      "char": {
+        "elapsed": "■",
+        "total": "·"
+      }
+    },
+    "percent": {
+      "type": [
+        "num",
+        "bar"
+      ],
+      "color": {
+        "green": "green",
+        "yellow": "yellow",
+        "red": "red"
+      }
+    }
+  },
+  "modules": [
+    "break",
+    {
+      "type": "title",
+      "format": "  {user-name}@{host-name}",
+      "color": {
+        "user": "yellow",
+        "at": "white",
+        "host": "cyan"
+      }
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[36m──────────────────────────────────────────"
+    },
+    {
+      "type": "os",
+      "key": "  os",
+      "keyColor": "cyan",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "host",
+      "key": "󰌢  host",
+      "keyColor": "cyan",
+      "format": "{version}"
+    },
+    {
+      "type": "kernel",
+      "key": "  kernel",
+      "keyColor": "cyan",
+      "format": "{release}"
+    },
+    {
+      "type": "uptime",
+      "key": "󰅐  uptime",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[35m──────────────────────────────────────────"
+    },
+    {
+      "type": "cpu",
+      "key": "  cpu",
+      "keyColor": "magenta",
+      "format": "{name} ({cores-logical})",
+      "temp": false
+    },
+    {
+      "type": "gpu",
+      "key": "󰢮  gpu",
+      "keyColor": "magenta",
+      "format": "{name}",
+      "hideType": "integrated"
+    },
+    {
+      "type": "memory",
+      "key": "󰍛  memory",
+      "keyColor": "magenta",
+      "format": "{percentage-bar} {used} / {total}"
+    },
+    {
+      "type": "disk",
+      "key": "󰋊  ssd",
+      "keyColor": "magenta",
+      "folders": "/",
+      "format": "{size-percentage-bar} {size-used} / {size-total}"
+    },
+    {
+      "type": "disk",
+      "key": "󰋊  hdd",
+      "keyColor": "magenta",
+      "folders": "/mnt/old-d",
+      "format": "{size-percentage-bar} {size-used} / {size-total}"
+    },
+    {
+      "type": "battery",
+      "key": "󰁹  battery",
+      "keyColor": "magenta",
+      "format": "{capacity-bar} {capacity} {status}"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[32m──────────────────────────────────────────"
+    },
+    {
+      "type": "localip",
+      "key": "󰩟  ip",
+      "keyColor": "green",
+      "format": "{ipv4}"
+    },
+    {
+      "type": "loadavg",
+      "key": "󰓅  load",
+      "keyColor": "green"
+    },
+    "break",
+    {
+      "type": "colors",
+      "symbol": "circle",
+      "paddingLeft": 2
+    },
+    "break"
+  ]
+}
