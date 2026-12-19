@@ -20,6 +20,7 @@ When you add a machine, add a row here and note anything that differs.
 |---|---|---|---|---|---|
 | `PEngine` | Windows 11 Pro | RTX 3060 Ti, Samsung Odyssey G7 | **origin** (the Windows files under Layout come from here) | 2026-11-28 | Herdr zoom 1.6 tuned for the G7 |
 | `mongkhonthamhomelab` | Ubuntu Server 24.04 (headless) | Lenovo Y520-15IKBN, i7-7700HQ / 8 GB, GTX 1050 Ti (nouveau), laptop screen as local console | homelab server, reached over Tailscale SSH (Herdr / Rex) | 2026-11-28 | Not aligned yet: zsh + Oh My Zsh + starship, **Catppuccin Mocha** colours (not black/gold). Local laptop screen runs kmscon on tty1 (DejaVu Sans Mono 14). No ligatures anywhere on this machine; over SSH the client terminal (Herdr on PEngine) does the font + ligatures. Tools via Homebrew (`Brewfile`). See *Homelab: fonts & console* |
+| `mongkhonthams-macbook-pro` | macOS | MacBook Pro | client: Rex app → homelab session "Base Homelab" over Tailscale | 2026-12-12 | Not aligned yet, config not captured. Font: **OpenMono Nerd Font** (not IoskeleyMono) |
 
 Per-machine differences (zoom, font size, paths) go in the machine's own overrides, not in shared files:
 `~/.profile.local.ps1` for the shell. If Herdr needs a different zoom on another screen, change it on that
