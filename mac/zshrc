@@ -1,0 +1,67 @@
+# ~/.zshrc for the Mac (hand-maintained; see README "Mac").
+# Machine-only lines (installer PATH blocks, runtimes, personal aliases) go in ~/.zshrc.local,
+# which is sourced below and is NOT in the repo. See mac/zshrc.local.example.
+
+export PATH="$HOME/.local/bin:$PATH"
+
+# Oh My Zsh (theme off: the prompt is starship)
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME=""
+plugins=(git)
+source $ZSH/oh-my-zsh.sh
+
+alias reload='source ~/.zshrc'
+
+alias ls="eza --color=always --long --icons=always --no-filesize --no-time --no-user --no-permissions"
+alias l="eza --color=always --long --icons=always --group-directories-first --header --no-user --color-scale=size --time-style='+%Y-%m-%d %H:%M'"
+alias ll="eza --color=always --long --icons=always --group-directories-first --header --no-user --color-scale=size --time-style='+%Y-%m-%d %H:%M' -a"
+
+alias cat="bat --style=numbers,changes,header --theme=TwoDark"
+alias preview="bat --style=full --theme=TwoDark"
+alias grep="rg"
+alias find="fd"
+alias du="dust"
+alias top="btm"
+alias lg="lazygit"
+
+export GIT_PAGER="delta"
+
+# fzf
+eval "$(fzf --zsh)"
+export FZF_DEFAULT_COMMAND="fd --type f --hidden --exclude .git"
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND="fd --type d --hidden --exclude .git"
+export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --preview 'bat --color=always --style=numbers {}' --preview-window=right:50%:wrap"
+
+eval "$(starship init zsh)"
+
+# Machine-only config (not in the repo)
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
+# ---- Keep everything below LAST, in this order ------------------------------
+# Plugins that wrap zle widgets must load after anything that defines widgets or
+# keybindings. syntax-highlighting must be the last of the three. Installers that
+# append to ~/.zshrc break this order; the checks at the bottom warn when they do.
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+source /opt/homebrew/share/zsh-history-substring-search/zsh-history-substring-search.zsh
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
+
+export ZSH_HIGHLIGHT_HIGHLIGHTERS_DIR=/opt/homebrew/share/zsh-syntax-highlighting/highlighters
+source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# zoxide must be initialised at the very end (it warns otherwise)
+eval "$(zoxide init zsh)"
+alias cd='z'
+alias home='cd ~'
+
+if [[ -z "$ZSH_HIGHLIGHT_VERSION" ]]; then
+  print -u2 "zshrc: zsh-syntax-highlighting failed to load: check nothing was appended after its source line"
+fi
+if ! (( $+functions[history-substring-search-up] )); then
+  print -u2 "zshrc: history-substring-search widgets missing: check plugin load order"
+fi
+if ! (( $+functions[__zoxide_z] )); then
+  print -u2 "zshrc: zoxide failed to load: check nothing was appended after its init"
+fi

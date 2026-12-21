@@ -20,7 +20,7 @@ When you add a machine, add a row here and note anything that differs.
 |---|---|---|---|---|---|
 | `PEngine` | Windows 11 Pro | RTX 3060 Ti, Samsung Odyssey G7 | **origin** (the Windows files under Layout come from here) | 2026-11-28 | Herdr zoom 1.6 tuned for the G7 |
 | `mongkhonthamhomelab` | Ubuntu Server 24.04 (headless) | Lenovo Y520-15IKBN, i7-7700HQ / 8 GB, GTX 1050 Ti (nouveau), laptop screen as local console | homelab server, reached over Tailscale SSH (Herdr / Rex) | 2026-11-28 | Not aligned yet: zsh + Oh My Zsh + starship, **Catppuccin Mocha** colours (not black/gold). Local laptop screen runs kmscon on tty1 (DejaVu Sans Mono 14). No ligatures anywhere on this machine; over SSH the client terminal (Herdr on PEngine) does the font + ligatures. Tools via Homebrew (`Brewfile`). See *Homelab: fonts & console* |
-| `mongkhonthams-macbook-pro` | macOS | MacBook Pro | client: Rex app → homelab session "Base Homelab" over Tailscale | 2026-12-12 | Not aligned yet, config not captured. Font: **OpenMono Nerd Font** (not IoskeleyMono) |
+| `mongkhonthams-macbook-pro` | macOS | MacBook Pro | client: Rex app → homelab session "Base Homelab" over Tailscale | 2026-12-12 | Not aligned yet. Config captured as-is under `mac/` (2026-12-21): starship uses **Monokai Spectrum** colours, not black/gold. Rex: **OpenMono Nerd** size 17, theme "Dracula+ Black". Daily apps: Orca and Rex. Otty, Ghostty and Herdr are no longer used, so they are not captured. See *Mac* |
 
 Per-machine differences (zoom, font size, paths) go in the machine's own overrides, not in shared files:
 `~/.profile.local.ps1` for the shell. If Herdr needs a different zoom on another screen, change it on that
@@ -51,6 +51,28 @@ machine and note it in the table's Notes column.
 | `console/profile` | `~/.profile` | starts `cage -- foot` on tty1 (see note below) |
 | `bash/bashrc` | `~/.bashrc` | stock Ubuntu + `cc` alias + `~/.local/bin` on PATH (bash is only a fallback; login shell is zsh) |
 | `claude/settings.json` | `~/.claude/settings.json` | Claude Code: theme `dark`, push + input-needed notifications, Rex `SessionStart` hook |
+
+### Mac
+
+Captured from `mongkhonthams-macbook-pro` (as-is, not aligned to the look above yet):
+
+| Path | Goes to | Notes |
+|---|---|---|
+| `mac/zshrc` | `~/.zshrc` | Oh My Zsh (theme off) + starship, eza / bat / rg / fd / dust / btm / lazygit / delta aliases, fzf, autosuggestions + history-substring-search + syntax-highlighting + zoxide **loaded last** (with warnings if an installer appends after them) |
+| `mac/zshrc.local.example` | `~/.zshrc.local` | bun / pyenv / pnpm and other installer PATH lines. The real `~/.zshrc.local` stays on the machine |
+| `mac/starship.toml` | `~/.config/starship.toml` | two-line prompt, Monokai Spectrum palette |
+| `mac/rex/init.lua` | `~/.config/rex/init.lua` | only loads the `leaf` plugin; written by `leaf rex install`, so `install.sh` does not copy it |
+| `mac/Brewfile` | `brew bundle --file mac/Brewfile` | tools the aliases call, the `leaf` and `orca` taps, Orca app, IoskeleyMono font |
+| `mac/install.sh` | | `mac/install.sh [--brew]` repo → machine (`.bak` first); `--capture` copies `starship.toml` back |
+
+- **Daily tools:** Orca (daily) and Rex (general use, not tied to one project).
+- **Rex font and theme** live in the app's preferences (`com.superlogical.rex`): font `OpenMono Nerd`, size 17, dark theme
+  "Dracula+ Black" (a Ghostty theme imported as a 43 KB colour blob, so it is not copied here).
+- **Not capturable:** Orca (`~/Library/Application Support/orca`) and Rex (`~/Library/Application Support/rex`) keep databases,
+  sockets and session / SSH keys. Never copy those folders into this repo.
+- **Retired on the Mac:** Otty, Ghostty and Herdr (app and CLI). Their configs are not in the repo.
+- `mac/zshrc` is hand-maintained: the live `~/.zshrc` collects blocks from installers, so capturing it blindly would put
+  machine paths back in.
 
 ### Homelab: fonts & console
 

@@ -1,0 +1,20 @@
+# Copy to ~/.zshrc.local and keep what this machine needs. Never committed with real values.
+# These are the kinds of lines installers append to ~/.zshrc; keep them here so mac/zshrc stays clean.
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+[ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
+
+# pyenv
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
+
+# pnpm
+export PNPM_HOME="$HOME/Library/pnpm"
+case ":$PATH:" in *":$PNPM_HOME/bin:"*) ;; *) export PATH="$PNPM_HOME/bin:$PATH" ;; esac
+
+# other installer PATH additions (Antigravity, Kiri, ...): add as needed
+# export PATH="$HOME/.kiri/bin:$PATH"
