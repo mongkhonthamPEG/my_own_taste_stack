@@ -1,0 +1,28 @@
+# Mac (Apple Silicon). Install with: brew bundle --file mac/Brewfile
+tap "deepanshumishraa/tap"
+tap "stablyai/orca"
+
+# Shell tools the aliases in mac/zshrc call
+brew "bat"
+brew "bottom"          # btm
+brew "dust"
+brew "eza"
+brew "fd"
+brew "fzf"
+brew "git-delta"       # delta (GIT_PAGER)
+brew "lazygit"
+brew "pyenv"
+brew "pyenv-virtualenv"
+brew "ripgrep"         # rg
+brew "starship"
+brew "zoxide"
+brew "zsh-autosuggestions"
+brew "zsh-history-substring-search"
+brew "zsh-syntax-highlighting"
+
+# Rex companion (reader/reviewer, installs its Rex plugin via `leaf rex install`)
+brew "deepanshumishraa/tap/leaf"
+
+# Apps and fonts
+cask "stablyai/orca/orca"
+cask "font-ioskeley-mono"
